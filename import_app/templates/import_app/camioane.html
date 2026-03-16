@@ -1,0 +1,29 @@
+<h2>Camioane active</h2>
+
+{% if camioane_active %}
+    <ul>
+    {% for truck in camioane_active %}
+        <li>
+            <a href="{% url 'camion_detail' truck %}">{{ truck }}</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Nu există camioane active.</p>
+{% endif %}
+
+<hr>
+
+<h2>Camioane plecate</h2>
+
+{% if camioane_plecate %}
+    <ul>
+    {% for truck in camioane_plecate %}
+        <li>
+            <a href="{% url 'camion_detail' truck %}">{{ truck }}</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Nu există camioane plecate.</p>
+{% endif %}

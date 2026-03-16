@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Creează comandă transport</title>
+</head>
+<body>
+
+<h2>Creează comandă transport</h2>
+
+<form method="post">
+{% csrf_token %}
+
+<label>Transportator:</label>
+<select name="transportator">
+<option value="">-- selectează transportator --</option>
+{% for t in transportatori %}
+<option value="{{ t.id }}">{{ t.nume }}</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<label>Dacă nu există în listă:</label>
+<input type="text" name="transportator_custom">
+
+<br><br>
+
+<label>Adresa incarcare:</label><br>
+<textarea name="adresa_incarcare" rows="3">
+LAGOUDAKIS SRL
+Bd Timisoara 100 S
+Bucuresti – sector 6
+</textarea>
+
+<br><br>
+
+<label>Referinta:</label>
+<input type="text" name="referinta" value="///">
+
+<br><br>
+
+<label>Data incarcare:</label>
+<input type="date" name="data_incarcare">
+
+<br><br>
+
+<label>Data descarcare:</label>
+<input type="date" name="data_descarcare">
+
+<br><br>
+
+<label>Tarif:</label>
+<input type="text" name="tarif">
+
+<br><br>
+
+<label>Observatii:</label><br>
+<textarea name="observatii" rows="3"></textarea>
+
+<br><br>
+
+<h3>Partide incluse</h3>
+
+<ul>
+{% for p in partide %}
+<li>
+{{ p.sender }} → {{ p.receiver }}
+</li>
+{% endfor %}
+</ul>
+
+<br>
+
+<button type="submit">Salveaza comanda</button>
+
+</form>

@@ -1,0 +1,189 @@
+<h1>AAA TEST 123</h1>
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Camion {{ truck_no }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #2f3e4d;
+            color: white;
+            text-align: left;
+        }
+
+        tr.direct {
+            background: #fff3cd;
+        }
+
+        tr.plecat {
+            background: #e8f5e9;
+        }
+
+        .direct-flag {
+            color: #d35400;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 40px;
+            resize: vertical;
+        }
+
+        input[type="date"] {
+            width: 140px;
+        }
+
+        a.btn {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #1976d2;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+
+        a.btn:hover {
+            background: #125aa0;
+        }
+
+        .back-link {
+            margin-top: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Camion {{ truck_no }}</h1>
+
+<form method="post" action="{% url 'creeaza_comanda_select' %}">
+    {% csrf_token %}
+
+    {% for p in partide %}
+        <input type="checkbox" name="partide" value="{{ p.id }}">
+    {% endfor %}
+
+    <button type="submit">Creează comandă</button>
+</form>
+
+<table>
+    <tr>
+        <th></th>
+        <th>Truck</th>
+        <th>Sender</th>
+        <th>Receiver</th>
+        <th>Unloading address</th>
+        <th>Weight</th>
+        <th>Cargo details</th>
+        <th>LDM</th>
+        <th>Data descărcare</th>
+        <th>Mentiuni</th>
+        <th>Data plecare</th>
+        <th>Auto plecare</th>
+        <th>Comandă</th>
+    </tr>
+
+    {% for p in partide %}
+<tr class="
+    {% if p.is_direct %}direct{% endif %}
+    {% if p.data_plecare %} plecat{% endif %}
+">
+
+        <td>
+            {% if p.is_direct %}
+                <span class="direct-flag">DIRECT</span>
+            {% endif %}
+        </td>
+
+        <td>{{ p.truck_no }}</td>
+        <td>{{ p.sender }}</td>
+        <td>{{ p.receiver }}</td>
+        <td>{{ p.unloading_address }}</td>
+        <td>{{ p.weight }}</td>
+        <td>{{ p.cargo_details }}</td>
+        <td>{{ p.ldm }}</td>
+
+        <!-- DATA DESCARCARE -->
+        <td>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="partida_id" value="{{ p.id }}">
+                <input type="date"
+                       name="data_descarcare"
+                       value="{{ p.data_descarcare|date:'Y-m-d' }}"
+                       onchange="this.form.submit()">
+            </form>
+        </td>
+
+
+        <!-- MENTIUNI -->
+        <td>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="partida_id" value="{{ p.id }}">
+                <textarea name="mentiuni_ro"
+                          onchange="this.form.submit()">{{ p.mentiuni_ro }}</textarea>
+            </form>
+        </td>
+
+<!-- DATA PLECARE -->
+    <td>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="partida_id" value="{{ p.id }}">
+        <input type="date"
+               name="data_plecare"
+               value="{{ p.data_plecare|date:'Y-m-d' }}"
+               onchange="this.form.submit()">
+    </form>
+</td>
+
+<!-- AUTO PLECARE -->
+<td>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="partida_id" value="{{ p.id }}">
+    <input type="text"
+           name="auto_plecare"
+           value="{{ p.auto_plecare|default_if_none:'' }}"
+           onchange="this.form.submit()">
+</form>
+</td>
+
+
+    </tr>
+    {% endfor %}
+</table>
+
+<a class="back-link" href="/">← Înapoi la camioane</a>
+
+</body>
+</html>
